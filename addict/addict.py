@@ -112,7 +112,7 @@ class Dict(dict):
                 (not isinstance(self[k], dict)) or
                 (not isinstance(v, dict))):
                 self[k] = v
-            else:
+            elif self[k] is not v:
                 self[k].update(v)
 
     def __getnewargs__(self):
