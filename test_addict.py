@@ -236,6 +236,18 @@ class AbstractTestsClass(object):
 
         self.assertDictEqual(old, reference)
 
+    def test_update_with_shared_recursive_value(self):
+        shared = self.dict_class()
+        shared.child = shared
+        target = self.dict_class()
+        target.branch = shared
+
+        target.update({'branch': shared}, count=2)
+
+        self.assertIs(target.branch, shared)
+        self.assertIs(shared.child, shared)
+        self.assertEqual(target.count, 2)
+
     def test_update_with_lists(self):
         org = self.dict_class()
         org.a = [1, 2, {'a': 'superman'}]
