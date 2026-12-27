@@ -125,16 +125,16 @@ class Dict(dict):
         self.update(state)
 
     def __or__(self, other):
-        if not isinstance(other, (Dict, dict)):
+        if not isinstance(other, dict):
             return NotImplemented
-        new = Dict(self)
+        new = type(self)(self)
         new.update(other)
         return new
 
     def __ror__(self, other):
-        if not isinstance(other, (Dict, dict)):
+        if not isinstance(other, dict):
             return NotImplemented
-        new = Dict(other)
+        new = type(self)(other)
         new.update(self)
         return new
 

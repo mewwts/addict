@@ -318,6 +318,8 @@ class AbstractTestsClass(object):
         new.foo.bar = True
 
         old = old | new
+        self.assertIsInstance(old, self.dict_class)
+        self.assertIsInstance(old.child, self.dict_class)
 
         reference = {'foo': {'bar': True},
                      'child': {'a': 'a', 'c': 'c', 'b': 'b2'}}
@@ -344,6 +346,8 @@ class AbstractTestsClass(object):
         someother = self.dict_class()
         someother.b = [{'b': 123}]
         org = org | someother
+        self.assertIsInstance(org, self.dict_class)
+        self.assertIsInstance(org.a[2], self.dict_class)
 
         correct = {'a': [1, 2, {'a': 'superman'}],
                    'b': [{'b': 123}]}
