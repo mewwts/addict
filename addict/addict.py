@@ -1,5 +1,10 @@
 import copy
 
+try:
+    from collections.abc import Mapping
+except ImportError:
+    from collections import Mapping
+
 
 class Dict(dict):
 
@@ -10,7 +15,7 @@ class Dict(dict):
         for arg in args:
             if not arg:
                 continue
-            elif isinstance(arg, dict):
+            elif isinstance(arg, Mapping):
                 for key, val in arg.items():
                     __self[key] = __self._hook(val)
             elif isinstance(arg, tuple) and (not isinstance(arg[0], tuple)):

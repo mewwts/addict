@@ -2,6 +2,11 @@ import json
 import copy
 import unittest
 import pickle
+try:
+    from collections import UserDict
+except ImportError:
+    from UserDict import IterableUserDict as UserDict
+
 from addict import Dict
 
 
@@ -54,6 +59,13 @@ class AbstractTestsClass(object):
 
     def test_init_with_dict(self):
         self.assertDictEqual(TEST_DICT, Dict(TEST_DICT))
+
+    def test_init_with_mapping(self):
+        source = UserDict({'ab': {'value': 1}, 'ac': 2})
+        result = self.dict_class(source)
+        self.assertEqual(result, dict(source))
+        self.assertIsInstance(result.ab, self.dict_class)
+        self.assertIsNot(result.ab, source['ab'])
 
     def test_init_with_kws(self):
         prop = self.dict_class(a=2, b={'a': 2}, c=[{'a': 2}])
