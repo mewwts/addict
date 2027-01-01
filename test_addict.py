@@ -450,6 +450,20 @@ class AbstractTestsClass(object):
         a = self.dict_class(TEST_DICT)
         self.assertEqual(a, pickle.loads(pickle.dumps(a)))
 
+    def test_update_wraps_nested_dicts(self):
+        d = self.dict_class()
+        d.update({'a': {'b': 1}, 'items_list': [{'c': 2}]})
+        self.assertIsInstance(d.a, self.dict_class)
+        self.assertEqual(d.a.b, 1)
+        self.assertIsInstance(d.items_list[0], self.dict_class)
+        self.assertEqual(d.items_list[0].c, 2)
+
+    def test_init_with_tuple_of_lists(self):
+        d = self.dict_class((['a', 1], ['b', {'c': 2}]))
+        self.assertEqual(d.a, 1)
+        self.assertIsInstance(d.b, self.dict_class)
+        self.assertEqual(d.b.c, 2)
+
     def test_add_on_empty_dict(self):
         d = self.dict_class()
         d.x.y += 1
