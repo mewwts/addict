@@ -572,6 +572,25 @@ class AbstractTestsClass(object):
         d.newKey = TEST_VAL
         self.assertEqual(d.newKey, TEST_VAL)
 
+    def test_top_freeze_against_dicts_in_lists_and_tuples(self):
+        "Test that d.freeze() also freezes Dicts inside lists/tuples."
+        d = self.dict_class({
+            "rows": [{"x": 1}],
+            "pair": ({"y": 2},),
+            "nested": [[{"z": 3}]],
+        })
+        d.freeze()
+        for nested in (d.rows[0], d.pair[0], d.nested[0][0]):
+            with self.assertRaises(KeyError):
+                nested.missing
+            with self.assertRaises(KeyError):
+                nested.newKey = TEST_VAL
+        d.unfreeze()
+        for nested in (d.rows[0], d.pair[0], d.nested[0][0]):
+            self.assertEqual(nested.missing, {})
+            nested.newKey = TEST_VAL
+            self.assertEqual(nested.newKey, TEST_VAL)
+
 class DictTests(unittest.TestCase, AbstractTestsClass):
     dict_class = Dict
 
