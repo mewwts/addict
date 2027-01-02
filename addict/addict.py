@@ -154,6 +154,16 @@ class Dict(dict):
         for key, val in self.items():
             if isinstance(val, Dict):
                 val.freeze(shouldFreeze)
+            elif isinstance(val, (list, tuple)):
+                self._freeze_sequence(val, shouldFreeze)
+
+    @staticmethod
+    def _freeze_sequence(sequence, shouldFreeze):
+        for item in sequence:
+            if isinstance(item, Dict):
+                item.freeze(shouldFreeze)
+            elif isinstance(item, (list, tuple)):
+                Dict._freeze_sequence(item, shouldFreeze)
 
     def unfreeze(self):
         self.freeze(False)
